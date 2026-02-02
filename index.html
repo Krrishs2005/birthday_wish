@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    font-family:'Segoe UI',sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* CARD */
+.container{
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+.card{
+    max-width:420px;
+    width:100%;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,77,109,.4);
+}
+h1{color:#ff4d6d}
+h2{color:#ffd6e0}
+
+/* BUTTON */
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:#fff;
+    cursor:pointer;
+    margin:10px;
+    box-shadow:0 0 15px rgba(255,77,109,.6);
+}
+
+/* SLIDER */
+.slider{
+    position:fixed;
+    inset:0;
+    display:none;
+    background:linear-gradient(135deg,#ff4d6d,#7b2cbf,#3a86ff);
+    z-index:10;
+    overflow:hidden;
+}
+.slide{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.slide img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    animation:zoom 0.6s ease;
+}
+@keyframes zoom{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* INDICATORS */
+.indicators{
+    position:absolute;
+    bottom:25px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:rgba(255,255,255,.4);
+}
+.dot.active{
+    background:#fff;
+    box-shadow:0 0 10px #fff;
+}
+
+/* HEARTS */
+.floating-heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    to{transform:translateY(-120vh);opacity:0}
+}
+
+/* TRAIL */
+.trail{
+    position:fixed;
+    pointer-events:none;
+    animation:fade 1s forwards;
+}
+@keyframes fade{
+    to{opacity:0;transform:scale(2)}
+}
+
+/* LETTER */
+#letter{
+    margin-top:40px;
+    color:#ffd6e0;
+    white-space:pre-line;
+}
+
+/* SURPRISE */
+#surprise{
+    display:none;
+    font-size:22px;
+    margin-top:40px;
+    color:#ffb3c1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDER -->
+<div class="slider" id="slider">
+    <span class="close" onclick="closeSlider()">✖</span>
+    <div class="slide">
+        <img id="slideImg">
+    </div>
+    <div class="indicators" id="dots"></div>
+</div>
+
+<div class="container">
+<div class="card">
+
+<h1>Happy Birthday 🎉</h1>
+<h2>My Love ❤️</h2>
+
+<p>You are my favorite miracle in this world.</p>
+
+<button onclick="playMusic()">▶ Play Music 🎶</button>
+<button onclick="openSlider()">📸 Memories</button>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div id="letter"></div>
+<div id="surprise">🎁 Surprise! I love you forever ❤️</div>
+
+</div>
+</div>
+
+<script>
+/* MUSIC */
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* SLIDER LOGIC */
+const photos=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let index=0;
+
+const img=document.getElementById("slideImg");
+const dots=document.getElementById("dots");
+
+photos.forEach((_,i)=>{
+    const d=document.createElement("div");
+    d.className="dot";
+    dots.appendChild(d);
+});
+
+function updateSlider(){
+    img.src=photos[index];
+    document.querySelectorAll(".dot").forEach((d,i)=>{
+        d.classList.toggle("active",i===index);
+    });
+}
+
+function openSlider(){
+    document.getElementById("slider").style.display="block";
+    updateSlider();
+}
+function closeSlider(){
+    document.getElementById("slider").style.display="none";
+}
+
+document.getElementById("slider").addEventListener("click",()=>{
+    index=(index+1)%photos.length;
+    updateSlider();
+});
+
+/* TYPE LETTER */
+const text=`My love,
+You make my life beautiful.
+Every heartbeat whispers your name.
+Happy Birthday ❤️`;
+let i=0;
+function type(){
+    if(i<text.length){
+        letter.innerHTML+=text.charAt(i++);
+        setTimeout(type,60);
+    }
+}
+setTimeout(type,1200);
+
+/* SURPRISE */
+window.addEventListener("scroll",()=>{
+    if(scrollY>200)surprise.style.display="block";
+});
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="floating-heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},700);
+
+/* HEART FOLLOWS */
+function trail(x,y){
+    const t=document.createElement("div");
+    t.className="trail";
+    t.innerHTML="❤️";
+    t.style.left=x+"px";
+    t.style.top=y+"px";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),1000);
+}
+document.addEventListener("mousemove",e=>trail(e.clientX,e.clientY));
+document.addEventListener("touchmove",e=>{
+    trail(e.touches[0].clientX,e.touches[0].clientY);
+});
+</script>
+
+</body>
+</html>
